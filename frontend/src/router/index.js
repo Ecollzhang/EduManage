@@ -53,6 +53,12 @@ const routes = [
     component: () => import('../views/classes/ClassDetail.vue'),
     meta: { title: '班级详情' },
   },
+  {
+    path: '/scores',
+    name: 'ScoreList',
+    component: () => import('../views/scores/ScoreList.vue'),
+    meta: { title: '成绩管理' },
+  },
 ]
 
 const router = createRouter({

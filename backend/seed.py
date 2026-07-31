@@ -6,6 +6,7 @@ from app.models.course import Course
 from app.models.class_ import Class
 from app.models.student import Student
 from app.models.enrollment import StudentEnrollment
+from app.models.score import Score
 from app.utils.code_generator import (
     generate_course_code, generate_student_no,
     generate_teacher_job_no, generate_class_code,
@@ -125,5 +126,44 @@ with app.app_context():
         students.append(student)
     db.session.commit()
     print(f'  创建 {len(students)} 名学生')
+
+    # 5. 创建成绩
+    scores_data = [
+        {'student': students[0], 'course': courses[0], 'score': 88, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[0], 'course': courses[1], 'score': 92, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[0], 'course': courses[3], 'score': 76, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[1], 'course': courses[0], 'score': 95, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[1], 'course': courses[2], 'score': 83, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[1], 'course': courses[4], 'score': 90, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[2], 'course': courses[1], 'score': 55, 'semester': '2026-2027-1', 'exam_type': '正考',
+         'remark': '缺考'},
+        {'student': students[2], 'course': courses[2], 'score': 78, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[3], 'course': courses[0], 'score': 85, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[3], 'course': courses[3], 'score': 61, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[4], 'course': courses[3], 'score': 88, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[4], 'course': courses[4], 'score': 72, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[5], 'course': courses[3], 'score': 94, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        {'student': students[5], 'course': courses[4], 'score': 80, 'semester': '2026-2027-1', 'exam_type': '正考'},
+        # 补考记录
+        {'student': students[2], 'course': courses[1], 'score': 66, 'semester': '2026-2027-1', 'exam_type': '补考',
+         'remark': '补考通过'},
+    ]
+
+    score_count = 0
+    from app.services.score_service import _score_to_gpa
+    for s in scores_data:
+        score = Score(
+            student_id=s['student'].id,
+            course_id=s['course'].id,
+            score=s['score'],
+            semester=s['semester'],
+            exam_type=s['exam_type'],
+            gpa=_score_to_gpa(float(s['score'])),
+            remark=s.get('remark'),
+        )
+        db.session.add(score)
+        score_count += 1
+    db.session.commit()
+    print(f'  创建 {score_count} 条成绩记录')
 
     print('种子数据导入完成!')

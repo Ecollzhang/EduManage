@@ -53,9 +53,15 @@ def get_student(student_id):
     enrollments = StudentEnrollment.query.filter_by(student_id=student_id)\
         .order_by(StudentEnrollment.created_at.desc()).all()
     data['enrollments'] = [e.to_dict() for e in enrollments]
-    # TODO: 选课记录、成绩单、考勤记录 - 后续迭代补充
+    # 成绩记录
+    from app.models.score import Score
+    from app.services.score_service import ScoreService
+    scores = Score.query.filter_by(student_id=student_id)\
+        .order_by(Score.semester.desc(), Score.created_at.desc()).all()
+    data['score_records'] = [s.to_dict() for s in scores]
+    data['score_summary'] = ScoreService.get_student_summary(student_id)
+    # TODO: 选课记录、考勤记录 - 后续迭代补充
     data['course_records'] = []
-    data['score_records'] = []
     data['attendance_records'] = []
 
     return success_response(data)

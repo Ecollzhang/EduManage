@@ -27,6 +27,10 @@
           <el-icon><OfficeBuilding /></el-icon>
           <span>班级管理</span>
         </el-menu-item>
+        <el-menu-item index="/scores">
+          <el-icon><Tickets /></el-icon>
+          <span>成绩管理</span>
+        </el-menu-item>
       </el-menu>
     </el-aside>
 
@@ -44,7 +48,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { Document, User, UserFilled, OfficeBuilding } from '@element-plus/icons-vue'
+import { Document, User, UserFilled, OfficeBuilding, Tickets } from '@element-plus/icons-vue'
 
 const route = useRoute()
 
@@ -54,6 +58,7 @@ const activeMenu = computed(() => {
   if (path.startsWith('/students')) return '/students'
   if (path.startsWith('/teachers')) return '/teachers'
   if (path.startsWith('/classes')) return '/classes'
+  if (path.startsWith('/scores')) return '/scores'
   return '/courses'
 })
 

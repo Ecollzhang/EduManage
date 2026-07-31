@@ -20,10 +20,12 @@ def create_app(config_class=Config):
     from app.controllers.student_controller import student_bp
     from app.controllers.teacher_controller import teacher_bp
     from app.controllers.class_controller import class_bp
+    from app.controllers.score_controller import score_bp
 
     app.register_blueprint(course_bp, url_prefix='/api/edu')
     app.register_blueprint(student_bp, url_prefix='/api/edu')
     app.register_blueprint(teacher_bp, url_prefix='/api/edu')
     app.register_blueprint(class_bp, url_prefix='/api/edu')
+    app.register_blueprint(score_bp, url_prefix='/api/edu')
 
     return app
