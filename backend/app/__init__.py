@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, jsonify
 from flask_cors import CORS
 from app.config import Config
 from app.database import init_db
@@ -14,6 +14,11 @@ def create_app(config_class=Config):
 
     # 初始化数据库
     init_db(app)
+
+    # 健康检查
+    @app.route('/api/edu/health', methods=['GET'])
+    def health_check():
+        return jsonify({'code': 200, 'message': 'ok', 'data': {'status': 'running'}})
 
     # 注册蓝图
     from app.controllers.course_controller import course_bp
